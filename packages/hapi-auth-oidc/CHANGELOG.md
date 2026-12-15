@@ -1,5 +1,11 @@
 # @defra/hapi-auth-oidc
 
+## 0.7.1
+
+### Patch Changes
+
+- 7ea27f5: Fixes prompt query param name
+
 ## 0.7.0
 
 ### Minor Changes
