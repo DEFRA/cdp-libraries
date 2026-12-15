@@ -30,7 +30,7 @@ export async function preLogin({ oidcConfig, opts, h, logger }) {
     code_challenge: codeChallenge,
     code_challenge_method: 'S256',
     state,
-    ...(prompt && { select_account: prompt }),
+    ...(prompt && { prompt }),
     ...(responseMode && { response_mode: responseMode })
   }
 
