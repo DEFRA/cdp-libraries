@@ -21,7 +21,8 @@ export async function preLogin({ oidcConfig, opts, h, logger }) {
   const state = openid.randomState()
 
   const { oidc, cookie } = opts
-  const { externalBaseUrl, loginCallbackUri, scope, responseMode } = oidc
+  const { externalBaseUrl, loginCallbackUri, scope, responseMode, prompt } =
+    oidc
 
   const params = {
     redirect_uri: new URL(loginCallbackUri, externalBaseUrl).toString(),
@@ -29,6 +30,7 @@ export async function preLogin({ oidcConfig, opts, h, logger }) {
     code_challenge: codeChallenge,
     code_challenge_method: 'S256',
     state,
+    ...(prompt && { select_account: prompt }),
     ...(responseMode && { response_mode: responseMode })
   }
 

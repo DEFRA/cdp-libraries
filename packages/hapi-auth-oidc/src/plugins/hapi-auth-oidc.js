@@ -200,6 +200,9 @@ const schema = Joi.object({
     discoveryRequestOptions: Joi.object().default({}),
     scope: Joi.string().required(),
     loginCallbackUri: Joi.string().uri({ relativeOnly: true }).required(),
+    prompt: Joi.string()
+      .valid('login', 'consent', 'select_account', 'none')
+      .default('none'),
     responseMode: Joi.string()
       .valid('query', 'form_post', 'fragment')
       .allow(null)
