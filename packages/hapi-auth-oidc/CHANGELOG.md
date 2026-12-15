@@ -1,5 +1,11 @@
 # @defra/hapi-auth-oidc
 
+## 0.7.0
+
+### Minor Changes
+
+- 10d20e1: OIDC prompt support
+
 ## 0.6.1
 
 ### Patch Changes
